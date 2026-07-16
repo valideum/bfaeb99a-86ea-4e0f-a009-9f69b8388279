@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ClaimBuddy | Automated Financial Recovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#eceef0",
+                    "tertiary-container": "#ffffff",
+                    "on-surface": "#191c1e",
+                    "error-container": "#ffdad6",
+                    "surface": "#f7f9fb",
+                    "primary-container": "#ffffff",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-primary-fixed": "#1a1c1c",
+                    "inverse-primary": "#c6c6c7",
+                    "outline-variant": "#c4c7c8",
+                    "on-secondary-fixed": "#131b2e",
+                    "primary": "#5d5f5f",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#dae2fd",
+                    "primary-fixed-dim": "#c6c6c7",
+                    "on-secondary-container": "#5c647a",
+                    "primary-fixed": "#e2e2e2",
+                    "surface-container-high": "#e6e8ea",
+                    "background": "#f7f9fb",
+                    "surface-bright": "#f7f9fb",
+                    "surface-variant": "#e0e3e5",
+                    "inverse-surface": "#2d3133",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "on-primary-container": "#747676",
+                    "on-background": "#191c1e",
+                    "secondary": "#565e74",
+                    "outline": "#747878",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#5d5f5f",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#444748",
+                    "tertiary-fixed": "#e2e2e2",
+                    "secondary-container": "#dae2fd",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-dim": "#d8dadc",
+                    "surface-tint": "#5d5f5f",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "on-tertiary-container": "#747676",
+                    "surface-container-low": "#f2f4f6",
+                    "on-primary-fixed-variant": "#454747",
+                    "on-tertiary-fixed-variant": "#454747",
+                    // Brand Identity Overrides for high-end feel
+                    "brand-primary": "#0284C7",
+                    "brand-dark": "#0F172A",
+                    "brand-surface": "#F8FAFC"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "32px",
+                    "unit": "4px",
+                    "margin-mobile": "16px",
+                    "md": "16px",
+                    "sm": "8px",
+                    "xxl": "48px",
+                    "max-width": "1280px",
+                    "lg": "24px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "display": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "22.4px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "25.6px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28.8px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .security-shield-bg {
+            background-image: radial-gradient(circle at 2px 2px, #E2E8F0 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-brand-surface text-brand-dark selection:bg-brand-primary selection:text-white">
+<!-- Section 1: Navigation Bar (Sticky) -->
+<header class="bg-surface-container-lowest sticky top-0 z-50 shadow-sm border-b border-outline-variant">
+<nav class="flex justify-between items-center w-full px-6 md:px-margin-desktop max-w-max-width mx-auto h-16">
+<div class="text-headline-md font-headline-md font-bold text-on-surface">ClaimBuddy</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-secondary font-label-md hover:text-brand-primary transition-colors duration-200" href="#how-it-works">How it Works</a>
+<button class="bg-brand-primary text-white px-6 py-2 rounded font-label-md hover:bg-sky-700 active:scale-95 transition-all" onclick="handleMainAction('nav_cta')">Start Finding My Money</button>
+</div>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+</header>
+<main>
+<!-- Section 2: Hero Section -->
+<section class="relative overflow-hidden pt-xxl pb-xxl px-6 md:px-margin-desktop bg-white">
+<div class="max-w-max-width mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<div class="lg:col-span-7 z-10">
+<h1 class="font-display text-4xl md:text-display mb-lg leading-tight">
+                        Stop Leaving Your <span class="text-brand-primary">Money on the Table.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-2xl">
+                        We monitor your credit card perks and travel history to reclaim the money you're rightfully owed, automatically.
+                    </p>
+<form class="flex flex-col sm:flex-row gap-4 mb-lg max-w-xl" id="hero-form">
+<input class="flex-grow px-lg py-4 border border-outline-variant rounded-lg focus:ring-2 focus:ring-brand-primary focus:border-brand-primary outline-none text-body-md" id="hero-email" placeholder="Enter your email to scan your first receipt..." required="" type="email"/>
+<button class="bg-brand-primary text-white px-lg py-4 rounded-lg font-label-md hover:bg-sky-700 active:scale-95 transition-all shadow-md" type="submit">
+                            Start Finding My Money
+                        </button>
+</form>
+<div class="flex items-center space-x-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-brand-dark" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span class="font-label-sm text-label-sm">Bank-grade 256-bit encryption. We never share your data.</span>
+</div>
+</div>
+<div class="hidden lg:block lg:col-span-5 relative">
+<div class="bg-brand-surface border border-outline-variant p-6 rounded-xl shadow-xl relative z-10">
+<div class="flex items-center justify-between mb-lg">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 bg-brand-primary rounded-full flex items-center justify-center text-white">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div class="font-label-md text-label-md">Recent Recovery</div>
+</div>
+<div class="text-brand-primary font-bold">+$420.00</div>
+</div>
+<div class="space-y-4">
+<div class="h-12 bg-surface-container-high rounded-lg w-full animate-pulse"></div>
+<div class="h-12 bg-surface-container-high rounded-lg w-3/4 animate-pulse"></div>
+</div>
+</div>
+<!-- Decorative back elements -->
+<div class="absolute -top-10 -right-10 w-full h-full bg-secondary-container opacity-20 rounded-full blur-3xl -z-10"></div>
+</div>
+</div>
+</section>
+<!-- Section 3: Features Grid -->
+<section class="py-xxl px-6 md:px-margin-desktop bg-brand-surface" id="how-it-works">
+<div class="max-w-max-width mx-auto">
+<div class="text-center mb-xxl">
+<h2 class="font-headline-lg text-headline-lg mb-md">Built for Modern Financial Safety</h2>
+<div class="h-1 w-24 bg-brand-primary mx-auto rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-white border border-outline-variant p-lg rounded-lg hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
+<div class="w-14 h-14 bg-surface-container mb-lg rounded-full flex items-center justify-center group-hover:bg-brand-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">shopping_bag</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-md">Automatic Protection Discovery</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                            We scan your email receipts and pair them instantly with your credit cards' hidden extended warranty and purchase protection benefits.
+                        </p>
+</div>
+<!-- Card 2 -->
+<div class="bg-white border border-outline-variant p-lg rounded-lg hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
+<div class="w-14 h-14 bg-surface-container mb-lg rounded-full flex items-center justify-center group-hover:bg-brand-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">airplane_ticket</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-md">One-Click Delay Compensation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                            Had a delayed flight or cancelled connection? We cross-reference bookings with civil compensation regulations to claim your cash automatically.
+                        </p>
+</div>
+<!-- Card 3 -->
+<div class="bg-white border border-outline-variant p-lg rounded-lg hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
+<div class="w-14 h-14 bg-surface-container mb-lg rounded-full flex items-center justify-center group-hover:bg-brand-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">notifications_active</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-md">Effortlessly Recovered</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                            Receive immediate, actionable notification badges when a purchase qualifies for a refund or a bonus claim, with auto-generated submission templates ready to send.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Credibility Section -->
+<section class="py-xxl px-6 md:px-margin-desktop bg-white">
+<div class="max-w-max-width mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+<!-- Quote 1 -->
+<div class="flex flex-col justify-center space-y-6">
+<div class="flex space-x-1 text-yellow-400">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<blockquote class="font-headline-md text-headline-md text-on-surface italic">
+                            "I bought a TV with my premium credit card... ClaimBuddy generated our repair payout claim in seconds!"
+                        </blockquote>
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a smiling woman in her 30s with a bright office background. She has a confident and satisfied expression, wearing modern business-casual attire. The lighting is soft and natural, emphasizing a high-end light-mode aesthetic with clean lines and a professional fintech brand atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoTIi-EUhP3O5zjFyqXjPVF762b1H1tO0N0lvC4gSgTY8jeNwOn-CddsdwwORKqdrH3Xr8VNkbFmJywQ-Rjbl6Si_XSKhWb3GeoXJBGX0agAf5ZogHox-i63Lu_dcL9hTZWGxWx-yMxqG73aBmpMZRdHb4VpsmRoPK4QIq7TmrLVTHMKmKOl9G0o-AL6ztNUyJyuJlXNfT8dzBnIKWIzrlGsYBmtaJWtUmmSc_AZfVg1Q7q7a6wzvCSxVux1XczpBupnAWuA5OfPIw"/>
+</div>
+<div>
+<div class="font-label-md text-label-md">Sarah L.</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Verified Member</div>
+</div>
+</div>
+</div>
+<!-- Quote 2 -->
+<div class="flex flex-col justify-center space-y-6">
+<div class="flex space-x-1 text-yellow-400">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<blockquote class="font-headline-md text-headline-md text-on-surface italic">
+                            "The airlines make getting flight refunds too complex... ClaimBuddy monitored my delayed flight receipt and got me a $400 cash refund automatically."
+                        </blockquote>
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional and friendly portrait of a middle-aged man in a sleek, minimalist tech environment. He is dressed in a navy blazer over a crisp white shirt, radiating trust and institutional authority. The lighting is bright and even, highlighting a high-security corporate feel consistent with premium financial application UI design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcRg7d1oxAhobFCkbXMyEwP5ycOaHN4Ls-mhAjwvhhz_w8nhOPqo-wSAyrUQJBNZD9A_T8h2WR8mzeCftLq-6QniDv5gEKAKIn-0n4IT0sd9NRhd59K5UhbQxt1tkJL_CfElLemDuTIo0Uj1FWQaPwmHsXjhUI0kedAnPC4jz2YiNnbEenhL-r6CM85wqZehkcDo7CZxkI7CnAjPQKJ3XlGpKups9JYesOEe2KQK88yxridJ9HV-rIyCttviKtzyvEHjfKXX-cHCG6"/>
+</div>
+<div>
+<div class="font-label-md text-label-md">Marc D.</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Business Traveler</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Closing CTA -->
+<section class="py-xxl px-6 md:px-margin-desktop">
+<div class="max-w-max-width mx-auto bg-brand-dark rounded-xl p-lg md:p-xxl text-white relative overflow-hidden">
+<!-- Abstract visual element -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-brand-primary opacity-10 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
+<div class="relative z-10 text-center max-w-3xl mx-auto">
+<h2 class="font-display text-headline-lg md:text-display mb-lg leading-tight">
+                        Automate your financial recovery effortlessly.
+                    </h2>
+<p class="font-body-lg text-body-lg text-primary-fixed mb-xl opacity-80">
+                        Turn forgotten perks and compensation into real cash by letting ClaimBuddy monitor your history in the background.
+                    </p>
+<form class="flex flex-col sm:flex-row gap-4 mb-lg" id="closing-form">
+<input class="flex-grow px-lg py-4 bg-brand-dark border border-outline rounded-lg focus:ring-2 focus:ring-brand-primary focus:border-brand-primary outline-none text-white text-body-md" id="closing-email" placeholder="Enter your primary email address" required="" type="email"/>
+<button class="bg-brand-primary text-white px-xl py-4 rounded-lg font-label-md hover:bg-sky-700 active:scale-95 transition-all shadow-lg whitespace-nowrap" type="submit">
+                            Unlock My Unclaimed Money
+                        </button>
+</form>
+<p class="font-label-sm text-label-sm opacity-50">Join over 12,000+ users recovering over $2.4M annually.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Section 6: Footer -->
+<footer class="bg-surface-container-high border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-6 md:px-margin-desktop py-lg max-w-max-width mx-auto">
+<div class="mb-lg md:mb-0">
+<div class="font-bold text-on-surface text-lg mb-2">ClaimBuddy</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs text-center md:text-left">
+                    Independent automation service. We use safe, encrypted integrations to evaluate data benefits.
+                </p>
+</div>
+<div class="flex flex-col items-center md:items-end space-y-4">
+<div class="flex space-x-6">
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-brand-primary underline transition-colors" href="#">Privacy</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-brand-primary underline transition-colors" href="#">Terms</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-brand-primary underline transition-colors" href="#">Security</a>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 ClaimBuddy. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<!-- Success Modal Overlay -->
+<div class="fixed inset-0 bg-brand-dark/50 backdrop-blur-sm z-[100] hidden items-center justify-center p-6" id="success-modal">
+<div class="bg-white max-w-md w-full p-xl rounded-xl shadow-2xl relative">
+<button class="absolute top-4 right-4 text-on-surface-variant hover:text-brand-dark" onclick="closeModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-lg">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="text-center font-headline-md text-headline-md mb-md">Scan Initiation Pending</h3>
+<p class="text-center font-body-md text-body-md text-on-surface-variant mb-xl" id="success-message">
+<!-- Message injected by JS -->
+</p>
+<button class="w-full bg-brand-dark text-white py-3 rounded-lg font-label-md hover:bg-black transition-colors" onclick="closeModal()">
+                Close
+            </button>
+</div>
+</div>
+<script>
+        // Track Interaction Log
+        function logAction(actionName, details = {}) {
+            console.log(`[Interaction] ${actionName}:`, details);
+        }
+
+        function handleMainAction(origin) {
+            logAction('CTA_CLICK', { origin });
+            document.getElementById('hero-email').focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showSuccess(email) {
+            const modal = document.getElementById('success-modal');
+            const message = document.getElementById('success-message');
+            message.innerText = `Thank you! We're preparing your secure scanning portal dashboard. Since we are in private beta, we’ve secure-logged your place in line and will contact you at ${email} inside of 48 hours.`;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            logAction('FORM_SUBMIT_SUCCESS', { email });
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // Form Handlers
+        document.getElementById('hero-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('hero-email').value;
+            showSuccess(email);
+        });
+
+        document.getElementById('closing-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('closing-email').value;
+            showSuccess(email);
+        });
+
+        // Hover & Scroll logging
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                // Potential for subtle micro-interactions or sound effects here
+            });
+        });
+
+        // Close modal on escape
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body></html>
